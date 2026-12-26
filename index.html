@@ -5545,7 +5545,7 @@ return{get an(){return an;},set an(v){an=v?1:0;try{localStorage.setItem('mohnsta
  bild(ms){const v=I();if(started&&!LAD.on&&!document.hidden&&ms>40&&ms<3000&&t0){L.push({t:(performance.now()-t0)/1000,ms,js,k:mk,m:mm,p:v[0]-pr,x:v[1]-tx,g:v[2]-gm});if(L.length>10){let w=0;for(let i=1;i<L.length-3;i++)if(L[i].ms<L[w].ms)w=i;L.splice(w,1);}}
   [pr,tx,gm]=v;mm=0;mk='';tt+=ms;n++;if(tt>600){fps=n*1000/tt;tt=n=0;if(an)zeig();}},get L(){return L;}};})();
 /* loading curtain: whatever the first seconds of play need is built, translated and sent to the graphics chip behind it */
-const LAD=(()=>{let on=0,ph=0,t0=0,t1=0,f=0,l='de',y0=0,ruhe=0,np=0,el=null,Q=[],dauer=0,info='',mt=0,mn=0,mw=0,probe=0,lang1=0;
+const LAD=(()=>{let on=0,ph=0,t0=0,t1=0,f=0,l='de',y0=0,ruhe=0,np=0,el=null,Q=[],dauer=0,info='',mt=0,mn=0,mw=0,probe=0,lang1=0,bild=0;
 function vorhang(){el=document.createElement('div');el.id='vorhang';el.innerHTML='<div><svg viewBox="-50 -50 100 100"><g fill="#d8402f" stroke="#2a1a20" stroke-width="3.4" stroke-linejoin="round">'+[0,90,180,270].map(a=>`<path transform="rotate(${a})" d="M0-3C-26-8-31-37-11-43-5-46 5-46 11-43 31-37 26-8 0-3Z"/>`).join('')+'</g><circle r="9.500" fill="#33252a"/></svg><p></p><i><b></b></i></div>';el.querySelector('p').textContent=LL('Einen Moment, gleich geht es los','One moment, almost there');document.body.appendChild(el);}
 const balken=v=>{if(el)el.querySelector('b').style.transform='scaleX('+Math.min(1,v).toFixed(3)+')';};
 function auf(){on=0;ph=0;dauer=performance.now()-t0;camYaw=y0;introT=1;QL.t=QL.n=QL.bad=0;MESS.los();const e=el;el=null;e.classList.add('auf');setTimeout(()=>e.remove(),700);for(const q of Q.splice(0))gu('laden',q);}
@@ -5557,11 +5557,12 @@ tick(ms){if(!on)return;f++;const a=performance.now(),el0=a-t0;
  if(ph===0){if(f<4)return;if(!UML.ready)UML.work(40);balken(.4*Math.min(1,el0/1500));if((UML.ready||el0>7000)&&(_cloudDa||!window.claude||el0>3500)){ph=1;f=0;begin(l);$('title').style.display='none';y0=camYaw;ruhe=0;WARM.neu();}return;}
  if(ph===1){camYaw=y0+f*PI/4;const L=nah();let offen=L.length;for(const [,p] of L){if(performance.now()-a>30)break;if(!p.m)figBuild(p);if(!p.li[1])p.lod(1);if(!p.li[2])p.lod(2);if(!p.ft&&!p.spec.noface){p.paint();renderer.initTexture(p.ft);}offen--;}
   if(MJ.t>2.5)for(let i=0;i<9&&!MJ.done&&performance.now()-a<34;i++)mergeTick(0);
-  const c=renderer.info.programs?renderer.info.programs.length:0;if(f===24)WARM.neu();const fertig=!offen&&PACK.fertig&&WARM.rest===0&&(MJ.done||f>150);ruhe=fertig&&c===np?ruhe+1:0;np=c;
+  const c=renderer.info.programs?renderer.info.programs.length:0;if(f===24)WARM.neu();const fertig=!offen&&PACK.fertig&&WARM.rest===0&&(MJ.done||f>150);ruhe=fertig&&c===np?ruhe+1:0;np=c;if(ruhe===2&&!bild){bild=1;gu('bild',()=>{const m=actors.find(q=>q.name==='Bürgermeister Anton');if(m)for(const t of met.has(m.name)?[TX(m,'lines')[0]]:TX(m,'lines'))portrait(m,t);});}
   balken(.4+.5*Math.min(1,Math.max(f/70,(el0-2000)/24000)));if(el0>9000&&!lang1){lang1=1;el.querySelector('p').textContent=LL('Nach einem Update dauert der erste Start etwas länger','The first start after an update takes a little longer');}if(f>32&&(ruhe>9||el0>26000)||el0>30000){info=(el0>26000?'Zeit ':'')+f;camYaw=y0;ph=2;t1=a;mt=mn=mw=0;QL.gpu=0;if(LITE&&QL.lv>0&&Date.now()-QL.ts>864e5){probe=1;setLite(QL.lv-1);}}return;}
  camYaw=y0;mw++;balken(.92+mw*.002);if(!LITE){if(mw>4)auf();return;}
  if(mw>9&&ms<200){mt+=ms;mn++;}if(mn<22&&a-t1<5000)return;if(!mn){QL.lv<2&&setLite(2);auf();return;}const m=mt/mn,w=Math.max(QL.gpu,QL.js),cap=m>29&&m<37&&QL.gpu>0&&w<21;
- if(m>20.5&&!cap&&QL.lv<4&&a-t1<4000){setLite(Math.min(4,QL.lv+(m>31?2:1)));QL.ts=Date.now();QL.merk();mt=mn=mw=0;QL.gpu=0;return;}QL.merk();auf();}};})();
+ if(m>20.5&&!cap&&QL.lv<4&&a-t1<4000){setLite(Math.min(4,QL.lv+(m>31?2:1)));QL.ts=Date.now();QL.merk();mt=mn=mw=0;QL.gpu=0;return;}
+ /*PFLEGE-ANFANG*/if((probe||QL.lv===0)&&QL.lv<4&&!(QL.gpu>0&&w<10)){probe=0;setLite(QL.lv+1);QL.ts=Date.now();QL.merk();mt=mn=mw=0;QL.gpu=0;return;}QL.merk();auf();}};})();
 /*FILMBILD-START*/
 /* ---------- the opening film fills every screen: the picture is taller than 16:9 (1600x1440), wide screens show its middle, tall screens follow the action sideways ---------- */
 const FILMBILD=(()=>{const F=[[0,.45],[4,.45],[8,.42],[11,.36],[13,.32],[15,.27],[17,.38],[19,.47],[21,.50],[24,.53],[27,.50],[29,.56],[31,.58],[33,.56],[34.5,.44],[36,.51],[38,.50],[40,.47],[43,.54],[46,.56],[52,.56]],BOX=[298,286,1025,233],VON=37.62,BIS=43.7;
