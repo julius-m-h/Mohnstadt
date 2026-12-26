@@ -56,6 +56,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#f6d2a8;font:18px/1.4 
 #pzpor{float:right;position:relative;width:92px;height:108px;margin:4px 0 6px 12px;border:3px solid #3b2417;border-radius:12px;overflow:hidden;background:radial-gradient(circle at 50% 38%,#fffaf0,#efd3a6 75%)}#pzpor:empty{display:none}#pzpor img,#pzpop img{position:absolute;left:0;bottom:0;width:100%;height:100%}#pzpor .mo,#pzpor .bk,#pzpop .mo,#pzpop .bk{opacity:0}#pzpop{position:fixed;left:50%;top:50%;width:210px;height:270px;margin:-135px 0 0 -105px;z-index:7;pointer-events:none;display:none}#pzpop .pp{position:absolute;left:0;top:0;width:210px;height:245px;border:5px solid #3b2417;border-radius:22px;overflow:hidden;background:radial-gradient(circle at 50% 38%,#fffaf0,#efd3a6 75%);box-shadow:0 8px 0 rgba(59,36,23,.3)}#pzpop .st{position:absolute;left:-30px;right:-30px;bottom:0;text-align:center;font-family:"Caveat Brush",cursive;font-size:34px;color:#fff;-webkit-text-stroke:2px #3b2417;transform:rotate(-6deg)}#pzpop.ok .st{color:#5fae4e}#pzpop.no .st{color:#e84a5f}#pzpop.ok{display:block;animation:pzyay 1.5s ease-out forwards}#pzpop.no{display:block;animation:pznay 1.4s ease-out forwards}@keyframes pzyay{0%{transform:scale(.3);opacity:0}15%{transform:scale(1.08) translateY(-10px);opacity:1}25%{transform:scale(1) translateY(0)}35%{transform:translateY(-22px)}45%{transform:translateY(0)}55%{transform:translateY(-12px)}65%{transform:translateY(0)}85%{opacity:1}100%{opacity:0;transform:translateY(-8px)}}@keyframes pznay{0%{transform:scale(.3);opacity:0}15%{transform:scale(1);opacity:1}22%{transform:translateX(-14px) rotate(-3deg)}30%{transform:translateX(12px) rotate(3deg)}38%{transform:translateX(-8px)}46%{transform:translateX(5px)}54%{transform:translateX(0)}85%{opacity:1}100%{opacity:0;transform:translateY(14px)}}#pza button.x{text-decoration:line-through;opacity:.45}
 #buy .brow,#race .brow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 @media (pointer:coarse){#prompt{font-size:21px;padding:9px 18px}}
+#prompt .rr{padding:12px 16px 12px 4px;margin-right:-16px}
 #joy{position:fixed;width:120px;height:120px;border-radius:50%;border:3px solid rgba(59,36,23,.5);background:rgba(255,246,228,.35);display:none;pointer-events:none;transform:translate(-50%,-50%)}
 #knob{position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px 0 0 -25px;border-radius:50%;background:#fff6e4;border:3px solid #3b2417}
 #act{position:fixed;right:22px;bottom:150px;width:74px;height:74px;border-radius:50%;font:inherit;font-size:18px;display:none;background:#f6c445;border:3px solid #3b2417;color:#3b2417}
@@ -3623,7 +3624,7 @@ const bike=new THREE.Group(),wheels=[];let riding=false,bikeCrank=0;
  const cr=M(B(0.04,0.04,0.36),'#3b2417',0.05,0.36,0,bike,0.01);
  bike.position.set(tx(16)+0.8,LV[1],tz(10)+1.2);bike.rotation.set(0,0,0.14);scene.add(bike);}
 const bikeA={name:'Fahrrad',kind:'bike',labelFn:()=>bikeOwned?LL('Aufs Fahrrad steigen','Get on the bike'):LL('Fahrrad ansehen · 60 ✿','View bike · 60 ✿'),x:bike.position.x,z:bike.position.z,y:LV[1],top:1.4,r:2.0};actors.push(bikeA);
-function mount(){riding=true;$('helpR').style.display='';player.x=bikeA.x;player.z=bikeA.z;player.h=heightAt(bikeA.x,bikeA.z)??player.h;player.ry=bike.rotation.y;tone([880,1175]);toast(LL('Losradeln! E zum Absteigen, R zum Klingeln.','Off you go! E to get off, R to ring the bell.'));}
+function mount(){riding=true;$('helpR').style.display='';player.x=bikeA.x;player.z=bikeA.z;player.h=heightAt(bikeA.x,bikeA.z)??player.h;player.ry=bike.rotation.y;tone([880,1175]);toast(LITE?LL('Losradeln! Zum Absteigen kurz auf den Bildschirm tippen, dann auf „Absteigen“.','Off you go! To get off, tap the screen, then tap “Get off”.'):LL('Losradeln! E zum Absteigen, R zum Klingeln.','Off you go! E to get off, R to ring the bell.'));}
 function dismount(){if(UML.hr){UML.off();return;}riding=false;$('helpR').style.display='none';const ox=Math.cos(player.ry)*0.9,oz=-Math.sin(player.ry)*0.9;let bx=player.x+ox,bz=player.z+oz,h=heightAt(bx,bz);
   if(h==null||Math.abs(h-player.h)>0.5){bx=player.x;bz=player.z;h=player.h;}
   bikeA.x=bx;bikeA.z=bz;bikeA.y=h;bike.position.set(bx,h,bz);bike.rotation.set(0,player.ry,0.14);}
@@ -4822,7 +4823,7 @@ cv.addEventListener('pointermove',e=>{
 const up=e=>{if(joy&&joy.id===e.pointerId){joy=null;joyV.x=joyV.y=0;joyRun=false;$('joy').style.display='none';$('knob').style.transform='';}delete ptrs[e.pointerId];};
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 cv.addEventListener('wheel',e=>{e.preventDefault();if(mode==='scope')scopeFov=Math.max(4,Math.min(40,scopeFov+e.deltaY*0.01));else camDist=Math.max(9,Math.min(32,camDist+e.deltaY*0.01));},{passive:false});
-$('prompt').addEventListener('click',()=>act1());
+$('prompt').addEventListener('click',e=>{if(riding&&e.target.closest&&e.target.closest('.rr')){RIT.zeig();ringBell();}else act1();});
 $('dlg').addEventListener('click',()=>act1());
 $('scopeExit').addEventListener('click',()=>exitScope());
 
@@ -4837,6 +4838,14 @@ function blip(f){if(!ac)return;const o=ac.createOscillator(),g=ac.createGain();o
 function tone(fs){if(!ac)return;fs.forEach((f,k)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+k*0.11;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.07,t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+0.3);o.connect(g).connect(aout());o.start(t);o.stop(t+0.32);});}
 
 /* ---------- interaction & dialogue ---------- */
+/* riding hints: after getting on, after stopping, after a tap on the picture */
+const RIT={t:0,w:0,s:0,on:false,halt:false,
+  zeig(){RIT.t=Math.max(RIT.t,3.5);RIT.halt=false;},
+  tick(dt){if(!riding){RIT.on=false;return;}
+    if(!RIT.on){RIT.on=true;RIT.halt=false;RIT.t=5;RIT.w=RIT.s=0;}
+    if((player.amp||0)>.3){RIT.w+=dt;RIT.s=0;if(RIT.halt){RIT.halt=false;RIT.t=Math.min(RIT.t,.5);}}
+    else if(RIT.w>.8&&(RIT.s+=dt)>.25){RIT.w=0;RIT.t=Math.max(RIT.t,3.5);RIT.halt=true;}
+    RIT.t=Math.max(0,RIT.t-dt);}};
 /* Jellie: follows, or waits where he was told to */
 const HUND={w:0,st:0,px:0,pz:0,
   um(){dogA.follow=!dogA.follow;HUND.w=dogA.follow?0:1;dogA.circle.off=true;dogA.baseRy=dogA.ry;HUND.st=-1;setTimeout(()=>{if(typeof saveGame==='function')saveGame(true);},0);},
@@ -5700,13 +5709,13 @@ function frame(now){const _fa=performance.now();MESS.bild(now-last);gu('laden',(
   // dialogue typewriter
   if(mode==='talk'&&talk&&talk.shown<talk.txt.length){const before=Math.floor(talk.shown);talk.shown=Math.min(talk.txt.length,talk.shown+dt*48);const now2=Math.floor(talk.shown);if(now2!==before&&now2%2===0&&talk.txt[now2]!==' ')blip(talk.a.voice||250);if(now2!==before||!now2){const e=$('dlg').querySelector('.tx');e.textContent=talk.txt.slice(0,now2);}{const pe=$('por');if(pe.dataset.t!==talk.txt){pe.dataset.t=talk.txt;pe.innerHTML=portrait(talk.a,talk.txt);}if(!pe.classList.contains('talk'))pe.classList.add('talk');}}
   else if(mode==='talk'&&talk){const e=$('dlg').querySelector('.tx');if(e.textContent!==talk.txt)e.textContent=talk.txt;const pe=$('por');if(pe.classList.contains('talk'))pe.classList.remove('talk');}
-  });gu('SCHLAF.tick',()=>SCHLAF.tick(dt));gu('UML.tick',()=>UML.tick(dt));gu('ZELT.tick',()=>ZELT.tick(dt));gu('KINO.tick',()=>KINO.tick(dt));gu('STUBEN.tick',()=>STUBEN.tick(dt));gu('WIRT.tick',()=>WIRT.tick(dt));gu('WANDER.tick',()=>WANDER.tick(dt));gu('KORN.tick',()=>KORN.tick());gu('KOCH.tick',()=>KOCH.tick(dt));gu('BALLON.tick',()=>BALLON.tick());gu('TRUHEN.tick',()=>TRUHEN.tick(dt));gu('hinweis',()=>{camera.updateMatrixWorld();
+  });gu('SCHLAF.tick',()=>SCHLAF.tick(dt));gu('UML.tick',()=>UML.tick(dt));gu('ZELT.tick',()=>ZELT.tick(dt));gu('KINO.tick',()=>KINO.tick(dt));gu('STUBEN.tick',()=>STUBEN.tick(dt));gu('WIRT.tick',()=>WIRT.tick(dt));gu('WANDER.tick',()=>WANDER.tick(dt));gu('KORN.tick',()=>KORN.tick());gu('KOCH.tick',()=>KOCH.tick(dt));gu('BALLON.tick',()=>BALLON.tick());gu('TRUHEN.tick',()=>TRUHEN.tick(dt));gu('hinweis',()=>{camera.updateMatrixWorld();RIT.tick(dt);prompt.style.opacity='';
   if(near&&mode==='walk'){const hy=near.p?near.p.g.position.y+(near.p.bones?near.p.top+0.1:(near.kind==='npc'||near.kind==='shop'||near.kind==='bikeshop'||near.kind==='clothshop'||near.kind==='egg')?2.4:1.4):(near.y||0)+(near.top||1.5);const [sx2,sy2]=bentProject(near.x,hy,near.z);
     prompt.style.display='block';prompt.style.left=sx2+'px';prompt.style.top=sy2+'px';
     prompt.innerHTML='<kbd>E</kbd>'+(near.labelFn?near.labelFn():near.label?TR(near.label):LL('Sprechen mit ','Talk to ')+TR(near.name).replace(/ \(.*\)/,''));
   }else if(onTram&&mode==='walk'){const [sx2,sy2]=bentProject(player.x,P.g.position.y+3.4,player.z);prompt.style.display='block';prompt.style.left=sx2+'px';prompt.style.top=sy2+'px';
     prompt.innerHTML=(!tram.moving&&tram.wait>0)?'<kbd>E</kbd>'+LL('Aussteigen · ','Get off · ')+stopName(tram.stop):LL('Nächster Halt: ','Next stop: ')+stopName(tram.next);
-  }else if(riding&&mode==='walk'){const [sx2,sy2]=bentProject(player.x,P.g.position.y+2.6,player.z);prompt.style.display='block';prompt.style.left=sx2+'px';prompt.style.top=sy2+'px';prompt.innerHTML='<kbd>E</kbd>'+LL('Absteigen','Get off')+' · <kbd>R</kbd>'+LL('Klingeln','Ring');}
+  }else if(riding&&mode==='walk'&&RIT.t>0){prompt.style.opacity=Math.min(1,RIT.t/.5);const [sx2,sy2]=bentProject(player.x,P.g.position.y+2.6,player.z);prompt.style.display='block';prompt.style.left=sx2+'px';prompt.style.top=sy2+'px';prompt.innerHTML='<kbd>E</kbd>'+LL('Absteigen','Get off')+' · <span class="rr"><kbd>R</kbd>'+(UML.hr?LL('Wiehern','Neigh'):LL('Klingeln','Ring'))+'</span>';}
   else prompt.style.display='none';
   });
 gu('SPIEL.tick',()=>SPIEL.tick(dt));gu('TUN.tick',()=>TUN.tick(dt));gu('CAFE.tick',()=>CAFE.tick(dt));gu('ALLTAG',()=>ALLTAG.tick(dt));gu('KAMPF.tick',()=>KAMPF.tick(dt));gu('BUCH.tick',()=>BUCH.tick(dt));gu('WEG.tick',()=>WEG.tick(dt));gu('gfxTick',()=>gfxTick(dt));gu('mergeTick',()=>mergeTick(dt));gu('PACK',()=>PACK.tick());gu('WARM',()=>WARM.tick(dt));gu('TORM.tick',()=>TORM.tick());gu('KMUS.tick',()=>KMUS.tick());gu('KL.tick',()=>KL.tick(dt));gu('FR.tick',()=>FR.tick(dt));gu('holeTick',()=>holeTick());gu('cullTick',()=>cullTick());gu('figTick',()=>figTick(dt));
@@ -6200,7 +6209,7 @@ const FR=(()=>{
     for(const m of[A,B0,O,H]){m.count=k;m.visible=k>0;if(k)m.instanceMatrix.needsUpdate=true;}if(k&&A.instanceColor)A.instanceColor.needsUpdate=true;vis=k;}
   /* hop */
   let hT=0,hD=.6;
-  function jump(){if(TRUHEN.FUND.eben()||UML.jump())return;if(hT>0||mode!=='walk'||!started||onTram||riding)return;hD=P.hop?P.hop()||.6:.6;if(!P.hop&&P.act)P.act('Cheer');hT=hD;sfx(()=>KL.boing());if(gr0())burst(player.x,P.g.position.y+.08,player.z,5,['#8fca6a','#6fb04f'],{v:1.2,up:1.2,l:.5,s:.7});}
+  function jump(){if(TRUHEN.FUND.eben()||UML.jump())return;if(riding&&mode==='walk'&&started){RIT.zeig();return;}if(hT>0||mode!=='walk'||!started||onTram||riding)return;hD=P.hop?P.hop()||.6:.6;if(!P.hop&&P.act)P.act('Cheer');hT=hD;sfx(()=>KL.boing());if(gr0())burst(player.x,P.g.position.y+.08,player.z,5,['#8fca6a','#6fb04f'],{v:1.2,up:1.2,l:.5,s:.7});}
   const gr0=()=>!curRoom&&KL.ground()==='gras',sfx=f=>{if(KL.bus&&KL.level)f();};
   function land(){sfx(()=>KL.step(true));const g=gr0();if(!curRoom)burst(player.x,P.g.position.y+.06,player.z,10,g?['#8fca6a','#6fb04f','#a9d97e']:['#e9dcc3','#d8c8a8','#fff3e0'],{v:1.9,up:.9,g:2.6,l:.55,s:.8,dr:3});
     for(const p of pigeons)if(p.st==='peck'&&Math.hypot(p.x-player.x,p.z-player.z)<6){const [nx,nz]=plaza[Math.floor(Math.random()*plaza.length)];p.st='fly';p.fx=p.x;p.fz=p.z;p.tx=nx;p.tz=nz;p.t=0;p.dur=Math.hypot(nx-p.x,nz-p.z)/7+.4;p.ry=Math.atan2(nx-p.x,nz-p.z);}
@@ -9542,7 +9551,7 @@ function reins(h){if(!h.o.sad)return;if(!h.rz){const g=C(.011,.011,1,6).translat
 let ross=null,hr=false,hv=0,rossA=null,hoofT=0;const rossC={x:0,z:9e4,r:.62};
 const HOME=[-127.6,-24.6,.5];
 function setRoss(x,z,ry){ross.x=x;ross.z=z;ross.ry=ry;ross.v=0;const y=heightAt(x,z)??hAt(x,z);ross.g.position.set(x,y,z);ross.g.rotation.set(0,ry,0);rossA.x=x;rossA.z=z;rossA.y=y;rossC.x=x;rossC.z=z;rossA.hide=false;}
-function aufsteigen(){if(riding)return;reitClip();hr=true;riding=true;hv=0;rossC.z=9e4;rossA.hide=true;player.x=ross.x;player.z=ross.z;player.h=heightAt(ross.x,ross.z)??player.h;player.ry=ross.ry;whinny();toast(matchMedia('(pointer:coarse)').matches?LL('Los geht’s! Zum Absteigen auf den Bildschirm tippen.','Off you go! Tap the screen to dismount.'):LL('Los geht’s! Umschalt: Galopp · E: absteigen · R: wiehern','Off you go! Shift: gallop · E: dismount · R: neigh'));}
+function aufsteigen(){if(riding)return;reitClip();hr=true;riding=true;hv=0;rossC.z=9e4;rossA.hide=true;player.x=ross.x;player.z=ross.z;player.h=heightAt(ross.x,ross.z)??player.h;player.ry=ross.ry;whinny();toast(matchMedia('(pointer:coarse)').matches?LL('Los geht’s! Zum Absteigen kurz auf den Bildschirm tippen, dann auf „Absteigen“.','Off you go! To dismount, tap the screen, then tap “Get off”.'):LL('Los geht’s! Umschalt: Galopp · E: absteigen · R: wiehern','Off you go! Shift: gallop · E: dismount · R: neigh'));}
 function absteigen(){P.g.rotation.x=0;P.body.position.y=P.body.rotation.x=0;hr=false;riding=false;const x=player.x,z=player.z;setRoss(x,z,player.ry);let ok=0;for(const s of[1,-1,1.4,-1.4]){const a=x+Math.cos(player.ry)*1.15*s,b=z-Math.sin(player.ry)*1.15*s,h=heightAt(a,b);if(h!=null&&Math.abs(h-player.h)<.55&&!blockedC(x,z,a,b,rossC)){player.x=a;player.z=b;player.h=h;ok=1;break;}}if(!ok){rossC.z=9e4;setTimeout(()=>{if(!hr)rossC.z=ross.z;},2500);}}
 const snd=f=>{try{f();}catch(e){}};
 const whinny=()=>snd(()=>{if(!KL.level)return;tone([1180,1420,1260,1050,880,760]);});
@@ -15805,6 +15814,7 @@ return{BAU};
 
 Object.assign(KO,{"Woof? (Jellie sits down and waits here for you.)": "멍? (젤리가 자리에 앉아 여기서 너를 기다린다.)", "Woof woof! (Jellie jumps up and comes along again.)": "멍멍! (젤리가 벌떡 일어나 다시 따라온다.)", "Jellie, stay here!": "젤리, 여기서 기다려!", "Jellie, come along!": "젤리, 같이 가자!", "Jellie has a fine nose. Let him sniff the seal.": "젤리는 코가 좋다. 봉인 냄새를 맡게 하자."});
 {const _ss=saveState;saveState=function(){const s=_ss();s.hund=HUND.save();return s;};const _as=applySave;applySave=function(s){const ok=_as(s);if(ok!==false)try{HUND.load(s.hund);}catch(e){console.warn('hund',e);}return ok;};}
+Object.assign(KO,{"Neigh": "울음소리", "Off you go! To get off, tap the screen, then tap “Get off”.": "출발! 내리려면 화면을 톡 친 다음 ‘내리기’를 누르세요.", "Off you go! To dismount, tap the screen, then tap “Get off”.": "출발! 내리려면 화면을 톡 친 다음 ‘내리기’를 누르세요."});
 window.__game={STORY,KAMPF,KMUS,TORM,player,actors,openPuzzle,say,openShop,skStart,mount,egg,get score(){return score},set score(v){score=v;hud();},get mode(){return mode},enterScope,exitScope,begin,dressPlayer,DAY,openRace,tram,inv,TP,STOPS,offer,homeAct,bridgeAct,gateAct,offerBike,get onTram(){return onTram},get bridgeFixed(){return bridgeFixed},get gateOpen(){return gateOpen},get spent(){return spent},get lang(){return lang},hud,setCam:(y,p,d)=>{camYaw=y;camPitch=p;camDist=d;}};
 }
 </script>
